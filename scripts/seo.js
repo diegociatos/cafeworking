@@ -29,7 +29,7 @@ const NEGOCIO = {
   descricao:
     'Coworking, cafeteria e hub empresarial premium em Belo Horizonte, com salas privativas, salas de reuniao, endereco fiscal, abertura de empresa e contabilidade.',
   telefone: '+55-31-3181-0140',
-  whatsapp: '+55-31-99712-9789',
+  whatsapp: '+55-31-99657-1215',
   email: 'atendimento@cafeworking.com.br',
   faixaPreco: '$$',
   sameAs: [
@@ -366,7 +366,7 @@ const PAGINAS = {
   },
   'contato.html': {
     t: 'Contato | CafeWorking Belo Horizonte',
-    d: 'Fale com o CafeWorking: WhatsApp (31) 99712-9789, telefone (31) 3181-0140 e atendimento@cafeworking.com.br. Rua Guaicuí, 715, Luxemburgo, BH.',
+    d: 'Fale com o CafeWorking: WhatsApp (31) 99657-1215, telefone (31) 3181-0140 e atendimento@cafeworking.com.br. Rua Guaicuí, 715, Luxemburgo, BH.',
     img: 'og-default.jpg', tipo: 'contato', bc: [['Contato', 'contato.html']],
   },
   'agendar-visita.html': {

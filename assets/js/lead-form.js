@@ -19,7 +19,7 @@
   function loja() { return window.CW_LOJA || {}; }
 
   function whatsapp(texto) {
-    return 'https://wa.me/' + (loja().whatsapp || '5531997129789') + '?text=' + encodeURIComponent(texto);
+    return 'https://wa.me/' + (loja().whatsapp || '5531996571215') + '?text=' + encodeURIComponent(texto);
   }
 
   function status(form, msg, html) {

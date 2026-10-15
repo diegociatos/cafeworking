@@ -20,7 +20,7 @@
   var form, contrato = null, token = '', widget, enviando = false;
 
   function whatsapp(texto) {
-    return 'https://wa.me/' + (loja.whatsapp || '5531997129789') + '?text=' + encodeURIComponent(texto);
+    return 'https://wa.me/' + (loja.whatsapp || '5531996571215') + '?text=' + encodeURIComponent(texto);
   }
 
   function erro(msg, html) {

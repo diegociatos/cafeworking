@@ -2899,6 +2899,9 @@ header.nav{
 .rs-hora[disabled]{background:var(--bg2);color:#b3aba0;text-decoration:line-through;cursor:not-allowed}
 .rs-duracao{display:flex!important;align-items:center;gap:10px;margin-top:10px;font-weight:700;color:var(--ink)}
 .rs-duracao select{width:auto;border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:#fff}
+.rs-tipo{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+.rs-tipo label{display:flex;align-items:center;gap:7px;font-weight:600;color:var(--ink);cursor:pointer}
+.rs-tipo input{width:auto;margin:0;accent-color:var(--green)}
 .rs-final{margin-top:12px}
 @media(max-width:700px){.rs-sala{grid-template-columns:1fr}.rs-sala img{max-height:200px}}
 /* sala privativa: um card por sala, com capa que abre a galeria */

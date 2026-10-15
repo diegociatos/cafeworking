@@ -14,8 +14,13 @@
   var params = new URLSearchParams(location.search);
   var DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 
+  // Diária: bloco fixo de 8h consecutivas com 15% off o avulso das 8h.
+  // O servidor (reservar-sala-online) recalcula o valor; aqui é só a vitrine.
+  var DIARIA_HORAS = 8, DIARIA_DESCONTO = 0.15;
+  function valorDiaria(vh) { return Math.round(DIARIA_HORAS * Number(vh) * (1 - DIARIA_DESCONTO) * 100) / 100; }
+
   var estado = {
-    unidadeId: '', data: '', disp: null, salaId: '', inicio: null, horas: 1,
+    unidadeId: '', data: '', disp: null, salaId: '', inicio: null, horas: 1, diaria: false,
     contrato: null, turnstile: '', widget: null, enviando: false,
   };
   var form = $('rs-form');
@@ -79,7 +84,7 @@
         (foto ? '<img src="' + Cards.escapar(foto) + '" alt="' + Cards.escapar(s.nome) + '" loading="lazy" width="480" height="300">' : '') +
         '<div class="rs-sala-corpo">' +
           '<h3>' + Cards.escapar(s.nome) + '</h3>' +
-          '<p class="loja-unidade">' + (s.capacidade ? 'Até ' + Cards.escapar(s.capacidade) + ' pessoas · ' : '') + Cards.escapar(Cards.precoBRL(s.valor_hora)) + ' por hora</p>' +
+          '<p class="loja-unidade">' + (s.capacidade ? 'Até ' + Cards.escapar(s.capacidade) + ' pessoas · ' : '') + Cards.escapar(Cards.precoBRL(s.valor_hora)) + ' por hora · diária ' + Cards.escapar(Cards.precoBRL(valorDiaria(s.valor_hora))) + '</p>' +
           (s.descricao ? '<p class="rs-sala-desc">' + Cards.escapar(s.descricao) + '</p>' : '') +
           '<div class="rs-horarios" role="group" aria-label="Horários da ' + Cards.escapar(s.nome) + '">' +
           horarios.map(function (h) {
@@ -99,16 +104,44 @@
     if (!s || estado.inicio === null) { $('rs-final').hidden = true; return; }
     var horarios = Agenda.horariosDoDia(estado.data, estado.disp.janela, estado.disp.ocupados, s.id, new Date());
     var max = Agenda.maxHorasAPartir(horarios, estado.inicio, estado.disp.janela.maxHoras);
-    if (estado.horas > max) estado.horas = Math.max(1, max);
+    // Diária precisa de 8h livres seguidas a partir do início (logo, começar até as 10h p/ fechar às 18h).
+    var podeDiaria = max >= DIARIA_HORAS;
+    if (estado.diaria && !podeDiaria) estado.diaria = false;
+    if (estado.diaria) estado.horas = DIARIA_HORAS;
+    else if (estado.horas > max) estado.horas = Math.max(1, max);
 
-    var opcoes = '';
-    for (var n = 1; n <= max; n++) opcoes += '<option value="' + n + '"' + (n === estado.horas ? ' selected' : '') + '>' + n + (n === 1 ? ' hora' : ' horas') + '</option>';
     $('rs-resumo-sala').textContent = s.nome;
+
+    // Escolha do tipo (por hora × diária) só aparece quando a diária cabe no dia.
+    var tipoHtml = '';
+    if (podeDiaria) {
+      tipoHtml = '<div class="rs-tipo" role="radiogroup" aria-label="Tipo de reserva">' +
+        '<label><input type="radio" name="rs-tipo" value="hora"' + (estado.diaria ? '' : ' checked') + '> Por hora</label>' +
+        '<label><input type="radio" name="rs-tipo" value="diaria"' + (estado.diaria ? ' checked' : '') + '> Diária · dia inteiro (8h, 15% off)</label>' +
+        '</div>';
+    }
+
+    var duracaoHtml;
+    if (estado.diaria) {
+      duracaoHtml = '<span class="rs-duracao">Dia inteiro · 8 horas</span>';
+    } else {
+      var opcoes = '';
+      for (var n = 1; n <= max; n++) opcoes += '<option value="' + n + '"' + (n === estado.horas ? ' selected' : '') + '>' + n + (n === 1 ? ' hora' : ' horas') + '</option>';
+      duracaoHtml = '<label class="rs-duracao">Duração <select id="rs-horas">' + opcoes + '</select></label>';
+    }
+
     $('rs-resumo-quando').innerHTML = Cards.escapar(dataLonga(estado.data)) + ', das ' + estado.inicio + 'h às ' + (estado.inicio + estado.horas) + 'h' +
-      '<label class="rs-duracao">Duração <select id="rs-horas">' + opcoes + '</select></label>';
-    $('rs-resumo-total').textContent = Cards.precoBRL(Math.round(estado.horas * s.valor_hora * 100) / 100);
-    $('rs-resumo-detalhe').textContent = estado.horas + (estado.horas === 1 ? ' hora' : ' horas') + ' × ' + Cards.precoBRL(s.valor_hora);
-    $('rs-horas').addEventListener('change', function (e) { estado.horas = Number(e.target.value); desenharSalas(); desenharResumo(); });
+      tipoHtml + duracaoHtml;
+    var total = estado.diaria ? valorDiaria(s.valor_hora) : Math.round(estado.horas * s.valor_hora * 100) / 100;
+    $('rs-resumo-total').textContent = Cards.precoBRL(total);
+    $('rs-resumo-detalhe').textContent = estado.diaria
+      ? 'Diária · 8 horas · 15% de desconto sobre o avulso'
+      : estado.horas + (estado.horas === 1 ? ' hora' : ' horas') + ' × ' + Cards.precoBRL(s.valor_hora);
+
+    if (!estado.diaria) $('rs-horas').addEventListener('change', function (e) { estado.horas = Number(e.target.value); desenharSalas(); desenharResumo(); });
+    Array.prototype.forEach.call(document.getElementsByName('rs-tipo'), function (r) {
+      r.addEventListener('change', function (e) { estado.diaria = e.target.value === 'diaria'; desenharSalas(); desenharResumo(); });
+    });
 
     var novo = $('rs-final').hidden;
     $('rs-final').hidden = false;
@@ -240,7 +273,7 @@
     var mesmaSala = estado.salaId === b.getAttribute('data-sala');
     estado.salaId = b.getAttribute('data-sala');
     estado.inicio = Number(b.getAttribute('data-hora'));
-    if (!mesmaSala) estado.horas = 1;
+    if (!mesmaSala) { estado.horas = 1; estado.diaria = false; }
     erro('');
     desenharSalas();
     desenharResumo();
@@ -276,7 +309,7 @@
       method: 'POST',
       headers: Object.assign({ 'content-type': 'application/json' }, HEADERS),
       body: JSON.stringify({
-        unidade_id: estado.unidadeId, sala_id: s.id, base: null,
+        unidade_id: estado.unidadeId, sala_id: s.id, base: null, diaria: estado.diaria,
         start_at: Agenda.isoBRT(estado.data, estado.inicio), end_at: Agenda.isoBRT(estado.data, estado.inicio + estado.horas),
         nome: d.nome, documento: d.documento, email: d.email, telefone: d.telefone, forma: forma,
         aceite: { modelo_id: estado.contrato.id, hash: estado.contrato.hash }, turnstile: estado.turnstile,

@@ -97,7 +97,11 @@
       h += '<p class="fiscal-anual">ou ' + escapar(precoBRL(p.precoAnual)) + ' no plano anual (' + escapar(p.descontoAnualPct) + '% de desconto)</p>';
     }
     if (sala.descricao) h += '<p class="sala-descricao">' + escapar(sala.descricao) + '</p>';
-    var itens = beneficiosDoPlano(p);
+    // O benefício do plano fala da sala padrão; no card vale a capacidade da sala.
+    var capacidade = sala.capacidade || p.capacidade;
+    var itens = beneficiosDoPlano(p).map(function (b) {
+      return capacidade ? String(b).replace(/até \d+ pessoas/i, 'até ' + capacidade + ' pessoas') : b;
+    });
     h += '<ul>' + itens.map(function (b) { return '<li>' + escapar(b) + '</li>'; }).join('') + '</ul>';
     if (sala.ocupada) {
       return h + '<a class="btn btn-outline" href="' + escapar(urlContratar(p, sala) + '&visita=1') + '">Entrar na fila (agendar visita)</a></article>';

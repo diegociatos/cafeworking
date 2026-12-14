@@ -18,7 +18,7 @@
   var estado = {
     plano: null, unidade: null, sala: null, contrato: null,
     periodicidade: params.get('periodo') === 'anual' ? 'anual' : 'mensal',
-    forma: 'PIX', turno: '', turnstile: '', widget: null, enviando: false,
+    forma: 'PIX', turno: '', dataUso: '', turnstile: '', widget: null, enviando: false,
   };
 
   var form = $('loja-form');
@@ -64,6 +64,59 @@
     $('loja-turno-opcoes').innerHTML = Object.keys(TURNOS).map(function (t) {
       return opcao('turno', t, estado.turno === t, TURNOS[t][0], TURNOS[t][1]);
     }).join('');
+  }
+
+  // Day pass (sala compartilhada): o cliente escolhe o dia útil do acesso.
+  function ehDayPass(p) { return !!(p && p.direitos && Number(p.direitos.dayPass) > 0); }
+
+  // Reserva de uso no dia (day pass) só pelo site a partir das 9h, horário de
+  // Brasília. Antes disso, o cliente fala no WhatsApp para a equipe confirmar.
+  var HORA_ABERTURA = 9;
+  function antesDaAbertura() {
+    var h;
+    try {
+      h = parseInt(new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }).format(new Date()), 10) % 24;
+    } catch (e) { h = new Date().getHours(); }
+    return h < HORA_ABERTURA;
+  }
+
+  function avisoAntesDaAbertura() {
+    aviso('<h2 class="h2">Reservas a partir das 9h</h2>' +
+      '<p>A reserva de day pass pelo site abre às 9h (horário de Brasília). Antes desse horário, fale com a gente no WhatsApp que a equipe confirma o seu dia.</p>' +
+      '<a class="btn btn-primary" href="' + whatsapp('Olá! Quero reservar um day pass no CafeWorking (antes das 9h).') + '" target="_blank" rel="noopener">Reservar pelo WhatsApp</a>');
+  }
+
+  // YYYY-MM-DD de "hoje" no horário local do navegador (o input date é só dia).
+  function iso(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function desenharData() {
+    var campo = $('loja-data');
+    var input = $('loja-data-input');
+    var mostrar = ehDayPass(estado.plano);
+    campo.hidden = !mostrar;
+    if (!mostrar) { estado.dataUso = ''; if (input) input.value = ''; return; }
+    if (input) {
+      var hoje = new Date();
+      var limite = new Date(); limite.setDate(limite.getDate() + 90);
+      input.min = iso(hoje);
+      input.max = iso(limite);
+      if (estado.dataUso) input.value = estado.dataUso;
+    }
+  }
+
+  // Dia útil (seg–sex) e data futura (hoje ou depois), no formato do input date.
+  function validarDataUso(valor) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(valor || '')) return { ok: false, erro: 'Escolha o dia do day pass (um dia útil).' };
+    var p = valor.split('-').map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    if (d.getFullYear() !== p[0] || d.getMonth() !== p[1] - 1 || d.getDate() !== p[2]) return { ok: false, erro: 'Data inválida. Escolha outro dia.' };
+    var dow = d.getDay();
+    if (dow === 0 || dow === 6) return { ok: false, erro: 'O day pass vale só em dia útil (segunda a sexta).' };
+    var hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+    if (d < hoje) return { ok: false, erro: 'Escolha uma data futura para o day pass.' };
+    return { ok: true, valor: valor };
   }
 
   function desenharPagamento() {
@@ -141,7 +194,7 @@
     $('loja-beneficios').innerHTML = Cards.beneficiosDoPlano(p).map(function (b) {
       return '<li>' + Cards.escapar(b) + '</li>';
     }).join('');
-    if (!p.sobConsulta) { desenharTurno(); desenharPagamento(); }
+    if (!p.sobConsulta) { desenharTurno(); desenharData(); desenharPagamento(); }
   }
 
   var formProposta = $('loja-proposta');
@@ -280,6 +333,7 @@
             '<a class="btn btn-primary" href="' + whatsapp('Olá! Quero contratar o plano ' + estado.plano.nome + ' do CafeWorking.') + '" target="_blank" rel="noopener">Contratar pelo WhatsApp</a>');
           return;
         }
+        if (ehDayPass(estado.plano) && antesDaAbertura()) { avisoAntesDaAbertura(); return; }
         desenharContrato(r.dados.contrato);
         form.hidden = false;
         renderTurnstile();
@@ -373,6 +427,7 @@
   form.addEventListener('change', function (e) {
     if (!estado.plano) return;
     if (e.target.name === 'turno') { estado.turno = e.target.value; }
+    if (e.target.name === 'data_uso') { estado.dataUso = e.target.value; }
     if (e.target.name === 'periodicidade') { estado.periodicidade = e.target.value; desenharPagamento(); }
     if (e.target.name === 'forma') { estado.forma = e.target.value; desenharPagamento(); }
   });
@@ -396,6 +451,12 @@
     if (!tel.ok) return erroCampo(form.telefone, tel.erro);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return erroCampo(form.email, 'Informe um e-mail válido. É por ele que você recebe o acesso.');
     if (estado.plano.escolhaTurno && !estado.turno) return erro('Escolha o turno: manhã ou tarde.'), $('loja-turno').scrollIntoView({ block: 'center' });
+    if (ehDayPass(estado.plano)) {
+      if (antesDaAbertura()) return avisoAntesDaAbertura();
+      estado.dataUso = form.data_uso ? form.data_uso.value : estado.dataUso;
+      var vData = validarDataUso(estado.dataUso);
+      if (!vData.ok) return erro(vData.erro), $('loja-data').scrollIntoView({ block: 'center' }), (form.data_uso && form.data_uso.focus());
+    }
     if (!form.aceite.checked) return erro('Para continuar, aceite o contrato.'), form.aceite.focus();
     if (!estado.turnstile) return erro(mensagemTurnstile());
 
@@ -412,6 +473,7 @@
         nome: d.nome, documento: d.documento, email: d.email, telefone: d.telefone,
         unidade_id: estado.plano.unidade_id, plano_id: estado.plano.id,
         turno: estado.turno || undefined,
+        data_uso: ehDayPass(estado.plano) && estado.dataUso ? estado.dataUso : undefined,
         sala_id: estado.sala ? estado.sala.id : undefined,
         periodicidade: estado.periodicidade === 'avulso' ? undefined : estado.periodicidade,
         forma: estado.periodicidade === 'mensal' ? 'CREDIT_CARD' : estado.forma,
@@ -431,6 +493,7 @@
               // pagamento.js usa estes campos para mostrar os próximos passos e medir a compra
               categoria: estado.plano.categoria, plano_id: estado.plano.id, recorrencia: estado.plano.recorrencia,
               abertura: !!(estado.plano.direitos && estado.plano.direitos.aberturaEmpresa), turno: estado.turno || '',
+              data_uso: ehDayPass(estado.plano) && estado.dataUso ? estado.dataUso : '',
               checkoutUrl: x.checkoutUrl, pix_payload: x.pix_payload, pix_imagem: x.pix_imagem, boleto_url: x.boleto_url,
             }));
           } catch (_) { /* sem sessionStorage: a página de pagamento mostra o link da fatura */ }

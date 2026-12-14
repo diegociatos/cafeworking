@@ -39,6 +39,24 @@
     $('rs-erro').hidden = !msg;
   }
 
+  // Reserva de sala por hora só pelo site a partir das 9h (horário de Brasília).
+  // Antes disso, o cliente fala no WhatsApp para a equipe confirmar.
+  var HORA_ABERTURA = 9;
+  function antesDaAbertura() {
+    var h;
+    try {
+      h = parseInt(new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }).format(new Date()), 10) % 24;
+    } catch (e) { h = new Date().getHours(); }
+    return h < HORA_ABERTURA;
+  }
+  function bloquearAntesDaAbertura() {
+    if (form) form.hidden = true;
+    var app = $('rs-app'); if (app) app.hidden = true;
+    aviso('<h2 class="h2">Reservas a partir das 9h</h2>' +
+      '<p>A reserva de sala pelo site abre às 9h (horário de Brasília). Antes desse horário, fale com a gente no WhatsApp que a equipe confirma a sua sala.</p>' +
+      '<a class="btn btn-primary" href="' + whatsapp('Olá! Quero reservar uma sala no CafeWorking (antes das 9h).') + '" target="_blank" rel="noopener">Reservar pelo WhatsApp</a>');
+  }
+
   function getJSON(url) {
     return fetch(url, { headers: HEADERS }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, dados: d }; });
@@ -230,6 +248,7 @@
   }
 
   function iniciar() {
+    if (antesDaAbertura()) { bloquearAntesDaAbertura(); return; }
     getJSON(FN + 'unidades-publicas').then(function (r) {
       var unidades = (r.dados && r.dados.unidades) || [];
       if (!unidades.length) throw new Error('sem unidades');
@@ -283,6 +302,7 @@
     e.preventDefault();
     var s = sala();
     if (estado.enviando || !s || estado.inicio === null || !estado.contrato) return;
+    if (antesDaAbertura()) return bloquearAntesDaAbertura();
     erro('');
     if (Documento) ['nome', 'documento', 'telefone', 'email'].forEach(function (n) { Documento.erroNoCampo(form[n], ''); });
     var d = {

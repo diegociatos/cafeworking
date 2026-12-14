@@ -10,6 +10,7 @@
  */
 
 module.exports = {
+  'sala-treinamento-bh-notebooks.html': { t: 'Sala para treinamento em BH com notebooks | CafeWorking', tCurto: 'Sala para treinamento com notebooks em BH', d: 'Veja como organizar um curso presencial com notebooks em Belo Horizonte, calcular o tempo de uso da sala e pedir um orçamento com café e equipamentos.', img: 'og-auditorio.jpg', data: '2026-12-14' },
   'quanto-custa-coworking-bh.html': {
     t: 'Quanto Custa um Coworking em Belo Horizonte? | CafeWorking',
     tCurto: 'Quanto custa um coworking em BH',

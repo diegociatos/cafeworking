@@ -10,6 +10,10 @@
  */
 
 module.exports = {
+  'credito-empresarial-belo-horizonte.html': {"t":"Crédito empresarial em Belo Horizonte | Capital de giro em BH","tCurto":"Crédito empresarial em Belo Horizonte","d":"Quanto pedir de capital de giro? Calcule a falta de caixa por semana, compare propostas e converse com o Ciatos Bank em BH.","img":"og-contabilidade.jpg","data":"2026-12-15"},
+  'planejamento-tributario-bh.html': {"t":"Planejamento tributário em BH para empresas | CafeWorking","tCurto":"Planejamento tributário em BH antes de fechar um contrato","d":"Veja como comparar regimes com o contador, conferir retenções e calcular quanto um contrato novo exige do caixa até o primeiro pagamento.","img":"og-contabilidade.jpg","data":"2026-12-15"},
+  'transacao-tributaria-bh.html': {"t":"Transação tributária em BH e dívida ativa da União | CafeWorking","tCurto":"Transação tributária para empresas de Belo Horizonte","d":"Descubra onde consultar a dívida, como testar a entrada e as parcelas de uma negociação com a PGFN e quando rever o pedido de crédito.","img":"og-contabilidade.jpg","data":"2026-12-15"},
+
   'sala-treinamento-bh-notebooks.html': { t: 'Sala para treinamento em BH com notebooks | CafeWorking', tCurto: 'Sala para treinamento com notebooks em BH', d: 'Veja como organizar um curso presencial com notebooks em Belo Horizonte, calcular o tempo de uso da sala e pedir um orçamento com café e equipamentos.', img: 'og-auditorio.jpg', data: '2026-12-14' },
   'quanto-custa-coworking-bh.html': {
     t: 'Quanto Custa um Coworking em Belo Horizonte? | CafeWorking',

@@ -87,7 +87,7 @@
   </url>
   <url>
     <loc>https://cafeworking.com.br/blog</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -107,7 +107,7 @@
   </url>
   <url>
     <loc>https://cafeworking.com.br/contabilidade</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
@@ -197,7 +197,7 @@
   </url>
   <url>
     <loc>https://cafeworking.com.br/</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
@@ -262,7 +262,7 @@
   </url>
   <url>
     <loc>https://cafeworking.com.br/sitemap</loc>
-    <lastmod>2026-09-15</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -311,4 +311,7 @@
     <priority>0.8</priority>
   </url>
   <url><loc>https://cafeworking.com.br/sala-treinamento-bh-notebooks</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
+  <url><loc>https://cafeworking.com.br/credito-empresarial-belo-horizonte</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://cafeworking.com.br/planejamento-tributario-bh</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://cafeworking.com.br/transacao-tributaria-bh</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>

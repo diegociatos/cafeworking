@@ -1,0 +1,67 @@
+<section class="page-hero"><div class="wrap"><nav class="breadcrumbs" aria-label="Navegação"><a href="/">Início</a> › <a href="/blog">Blog</a> › Capital de giro</nav>
+<div class="eyebrow">Empresas de Belo Horizonte</div><h1 class="h1">Crédito empresarial em Belo Horizonte</h1><p class="lead">Quanto pedir de capital de giro? Calcule a falta de caixa por semana, compare propostas e converse com o Ciatos Bank em BH.</p><p class="post-data">15 de dezembro de 2026 · CafeWorking</p>
+<div class="hero-actions"><a class="btn btn-outline" href="#giro-titulo">Calcular capital de giro</a><a class="btn btn-primary" style="white-space:normal" href="https://ciatosbank.com.br/servicos/credito-empresarial/?utm_source=cafeworking&amp;utm_medium=referral&amp;utm_campaign=credito_bh">Consultar crédito com o Ciatos Bank →</a></div></div></section>
+<section class="section section-white"><div class="wrap article-layout"><article class="post" style="min-width:0">
+<p>Uma distribuidora de Belo Horizonte vendeu R$ 36 mil para um cliente que paga na terceira semana. O fornecedor quer receber na primeira. O mês termina com dinheiro na conta, mas, até a venda cair, faltam R$ 17 mil. Qual dos três valores você levaria ao banco?</p>
+<p>Para estimar o capital de giro, encontre o menor saldo do período antes de contratar crédito. Depois confira em que data a empresa consegue devolver o dinheiro, com os custos da operação. No exemplo, os R$ 17 mil são o ponto de partida da conversa. A nota de R$ 36 mil, sozinha, diz pouco sobre o valor necessário.</p>
+<section class="card" aria-labelledby="giro-titulo">
+<h2 id="giro-titulo">Quanto vai faltar no caixa?</h2>
+<p>Troque os valores do exemplo pelos da sua empresa, em reais. Use o saldo disponível hoje, sem o limite da conta. O cálculo roda neste aparelho.</p>
+<form id="cw-giro">
+<label>Saldo inicial (R$) <input type="number" required step="0.01" min="-999999999" max="999999999" value="12000"></label>
+<fieldset style="margin:1em 0;padding:12px;border:1px solid #acc4c2;border-radius:12px;min-width:0"><legend>Semana 1</legend><div style="display:flex;gap:12px;flex-wrap:wrap"><label>Entradas <input type="number" required min="0" max="999999999" step="0.01" value="5000"></label><label>Saídas <input type="number" required min="0" max="999999999" step="0.01" value="23000"></label></div></fieldset>
+<fieldset style="margin:1em 0;padding:12px;border:1px solid #acc4c2;border-radius:12px;min-width:0"><legend>Semana 2</legend><div style="display:flex;gap:12px;flex-wrap:wrap"><label>Entradas <input type="number" required min="0" max="999999999" step="0.01" value="3000"></label><label>Saídas <input type="number" required min="0" max="999999999" step="0.01" value="14000"></label></div></fieldset>
+<fieldset style="margin:1em 0;padding:12px;border:1px solid #acc4c2;border-radius:12px;min-width:0"><legend>Semana 3</legend><div style="display:flex;gap:12px;flex-wrap:wrap"><label>Entradas <input type="number" required min="0" max="999999999" step="0.01" value="36000"></label><label>Saídas <input type="number" required min="0" max="999999999" step="0.01" value="5000"></label></div></fieldset>
+<fieldset style="margin:1em 0;padding:12px;border:1px solid #acc4c2;border-radius:12px;min-width:0"><legend>Semana 4</legend><div style="display:flex;gap:12px;flex-wrap:wrap"><label>Entradas <input type="number" required min="0" max="999999999" step="0.01" value="6000"></label><label>Saídas <input type="number" required min="0" max="999999999" step="0.01" value="7000"></label></div></fieldset>
+<button class="btn btn-primary" type="submit">Calcular falta de caixa</button>
+<p role="status" style="font-weight:bold" id="cw-resultado"></p>
+</form>
+<noscript>Para calcular sem JavaScript, some as entradas ao saldo anterior e subtraia as saídas de cada semana. Veja o exemplo abaixo.</noscript>
+<p>Estimativa pelo saldo no fim de cada semana. Confira a ordem diária dos pagamentos. Juros, tarifas e reservas só entram se você os incluir nas saídas.</p>
+</section>
+<script>
+(function(){
+ const form=document.getElementById('cw-giro'), result=document.getElementById('cw-resultado');
+ const reais=cents=>(cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ function calcular(event){
+   if(event) event.preventDefault();
+   const [inicio,...mov]=Array.from(form.querySelectorAll('input'),el=>Math.round(el.valueAsNumber*100));
+   let saldo=inicio, menor=Math.min(0,inicio), quando='no início';
+   for(let i=0;i<4;i++){
+     saldo+=mov[2*i]-mov[2*i+1];
+     if(saldo<menor){menor=saldo;quando='na semana '+(i+1)}
+   }
+   result.textContent=(menor<0?'Falta máxima de '+reais(-menor)+' '+quando+'.':'Sem déficit nos saldos avaliados.')+' Saldo final sem financiamento: '+reais(saldo)+'.';
+ }
+ form.addEventListener('input',()=>{result.textContent=''});
+ form.addEventListener('submit',calcular);
+ calcular();
+})();
+</script>
+<h2>Como uma empresa termina o mês com R$ 13 mil e fica sem dinheiro no dia 14?</h2>
+<p>No exemplo fictício da calculadora, a distribuidora começa com R$ 12 mil. Na primeira semana entram R$ 5 mil e saem R$ 23 mil. O saldo projetado fica negativo em R$ 6 mil. Na segunda, entram só R$ 3 mil e vencem mais R$ 14 mil. A falta acumulada chega a R$ 17 mil.</p>
+<p>Na terceira semana, o pagamento de R$ 36 mil cobre o buraco e as despesas de R$ 5 mil. Sobram R$ 14 mil. Na quarta, entram R$ 6 mil e saem R$ 7 mil. É assim que a projeção fecha positiva em R$ 13 mil, antes do custo de financiar o intervalo.</p>
+<p>Agora mude uma única data. Se o cliente pagar na quarta semana, depois das despesas da terceira, a falta passa a R$ 22 mil. O faturamento continua igual. Esse teste vale mais para a negociação do prazo do que uma média das vendas dos últimos seis meses.</p>
+<h2>O que dá para negociar antes de assinar?</h2>
+<p>Imagine que R$ 8 mil das saídas da primeira semana correspondam ao pedido novo. Se o fornecedor aceitar receber depois da entrada dos R$ 36 mil, o menor saldo semanal passa de menos R$ 17 mil para menos R$ 9 mil. Pergunte se a mudança de vencimento altera o preço ou elimina um desconto à vista.</p>
+<p>Outra saída seria negociar um sinal de R$ 8 mil com o comprador. Aqui há um erro frequente na planilha. Quem lança o sinal hoje precisa reduzir de R$ 36 mil para R$ 28 mil o recebimento futuro. Do contrário, a empresa conta duas vezes com o mesmo dinheiro.</p>
+<h2>Antecipar recebíveis ou contratar capital de giro?</h2>
+<p><strong>Se a venda já aconteceu</strong>, peça uma simulação de antecipação com o valor líquido que cai hoje. Confira quais títulos ficam comprometidos, quem recebe do cliente e o que acontece em caso de atraso. Retire os títulos antecipados da previsão de entradas livres.</p>
+<p><strong>Se a compra vem antes da venda</strong>, teste a primeira parcela do capital de giro contra a data provável de entrega, faturamento e recebimento. Uma loja que compra estoque em janeiro e vende em março ainda pode esperar semanas pela liquidação das vendas no cartão.</p>
+<p><strong>Se o saldo piora a cada ciclo</strong>, refaça a margem por produto. Some frete, comissões, impostos, devoluções e perdas. Financiar um pedido com margem negativa deixa uma segunda conta para pagar quando chegar o próximo lote.</p>
+<h2>Duas propostas de R$ 17 mil podem entregar quantias diferentes</h2>
+<p>Suponha que uma proposta libere R$ 17 mil e cobre R$ 17.680 em 60 dias. Outra anuncia R$ 17 mil, desconta R$ 350 na liberação e cobra R$ 17.500 na mesma data. A segunda deixa R$ 16.650 disponíveis. Faltam R$ 350 para pagar as contas e o custo em reais chega a R$ 850, contra R$ 680 da primeira. São números ilustrativos, sem outros encargos.</p>
+<p>Peça propostas com o mesmo valor líquido e as mesmas datas. Confira o Custo Efetivo Total (CET), o cronograma de pagamentos e as garantias. O <a href="https://www.bcb.gov.br/content/cidadaniafinanceira/documentos_cidadania/Informacoes_gerais/glossario_cidadania_financeira.pdf">glossário do Banco Central</a> explica o CET. Se houver indexador variável, pergunte como uma alta altera a prestação.</p>
+<h2>Quais documentos separar com a contabilidade?</h2>
+<p>Comece pelo balancete recente, pela demonstração do resultado e pela relação de empréstimos com saldos e vencimentos. Separe também os extratos da empresa e a lista de valores a receber por cliente e data. A instituição define os documentos exigidos. Confirme o canal seguro antes de compartilhar arquivos.</p>
+<p>Faça uma conferência simples com o contador. Escolha a maior nota do mês e localize o recebimento correspondente no banco. Se uma nota de R$ 20 mil virou um depósito de R$ 18 mil, identifique a diferença. Pode haver retenção, desconto comercial ou pagamento parcial. Cada hipótese muda a previsão do próximo mês.</p>
+<h2>E se houver dívida tributária?</h2>
+<p>Lance os tributos do mês e as parcelas antigas em linhas separadas. Se estiver negociando, rode a conta com a entrada e com a primeira parcela cheia. Uma redução ainda em análise pode não se concretizar. Consulte o guia de <a href="/transacao-tributaria-bh">transação tributária em BH</a> para identificar o órgão responsável.</p>
+<h2>Como pedir uma análise em Belo Horizonte</h2>
+<p>Uma boa primeira mensagem cabe em poucas linhas. “Tenho uma distribuidora em BH. Preciso de R$ 17 mil líquidos até o dia 7 para pagar o fornecedor. A venda já foi faturada e vence no dia 21. Gostaria de comparar a antecipação desse título com uma linha de giro. Quais seriam os custos e as garantias?”</p>
+<p>O Ciatos Bank, do Grupo Ciatos, estrutura propostas com fundos parceiros. A aprovação e as condições dependem da análise da operação. O CafeWorking oferece o espaço no Luxemburgo e não concede empréstimos. Se quiser reunir os sócios e o contador, veja as <a href="/salas-de-reuniao">salas de reunião na Rua Guaicuí, 715</a>.</p>
+<div class="hero-actions"><a class="btn btn-primary" style="white-space:normal" href="https://ciatosbank.com.br/servicos/credito-empresarial/?utm_source=cafeworking&amp;utm_medium=referral&amp;utm_campaign=credito_bh">Consultar crédito com o Ciatos Bank →</a></div></article>
+<aside class="post-side"><div class="card"><img src="/assets/img/real/salas-reuniao/sala-master.webp" alt="Sala Master do CafeWorking no Luxemburgo" loading="lazy" style="width:100%;height:auto;border-radius:14px"><h3>Guias para empresas</h3>
+<a class="link" href="/planejamento-tributario-bh">Planejamento tributário em BH antes de fechar um contrato →</a>
+<a class="link" href="/transacao-tributaria-bh">Transação tributária para empresas de Belo Horizonte →</a>
+<a class="link" href="/artigo-contabilidade-consultiva">Contabilidade consultiva →</a></div></aside></div></section>

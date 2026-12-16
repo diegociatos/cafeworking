@@ -10,6 +10,7 @@
  */
 
 module.exports = {
+  'sala-privativa-4-pessoas-bh.html': {"t":"Sala privativa para 4 pessoas em BH vale a pena? | CafeWorking","tCurto":"Uma sala privativa para 4 pessoas em BH atende à sua equipe?","d":"Compare os planos mensal e anual no Luxemburgo, conte os lugares nos dias de pico e veja como receber clientes sem parar o trabalho da equipe.","img":"og-salas-privativas.jpg","data":"2026-12-16"},
   'credito-empresarial-belo-horizonte.html': {"t":"Crédito empresarial em Belo Horizonte | Capital de giro em BH","tCurto":"Crédito empresarial em Belo Horizonte","d":"Quanto pedir de capital de giro? Calcule a falta de caixa por semana, compare propostas e converse com o Ciatos Bank em BH.","img":"og-contabilidade.jpg","data":"2026-12-15"},
   'planejamento-tributario-bh.html': {"t":"Planejamento tributário em BH para empresas | CafeWorking","tCurto":"Planejamento tributário em BH antes de fechar um contrato","d":"Veja como comparar regimes com o contador, conferir retenções e calcular quanto um contrato novo exige do caixa até o primeiro pagamento.","img":"og-contabilidade.jpg","data":"2026-12-15"},
   'transacao-tributaria-bh.html': {"t":"Transação tributária em BH e dívida ativa da União | CafeWorking","tCurto":"Transação tributária para empresas de Belo Horizonte","d":"Descubra onde consultar a dívida, como testar a entrada e as parcelas de uma negociação com a PGFN e quando rever o pedido de crédito.","img":"og-contabilidade.jpg","data":"2026-12-15"},

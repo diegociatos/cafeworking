@@ -10,6 +10,7 @@
  */
 
 module.exports = {
+  'mudar-endereco-cnpj-bh.html': {"t":"Como mudar o endereço do CNPJ em BH | CafeWorking","tCurto":"Vou entregar a sala. Como mudar o endereço do CNPJ em BH?","d":"Veja como consultar a viabilidade em Belo Horizonte, comparar planos de endereço fiscal e organizar as correspondências antes de devolver as chaves.","img":"og-endereco-fiscal.jpg","data":"2026-12-18"},
   'sala-privativa-4-pessoas-bh.html': {"t":"Sala privativa para 4 pessoas em BH vale a pena? | CafeWorking","tCurto":"Uma sala privativa para 4 pessoas em BH atende à sua equipe?","d":"Compare os planos mensal e anual no Luxemburgo, conte os lugares nos dias de pico e veja como receber clientes sem parar o trabalho da equipe.","img":"og-salas-privativas.jpg","data":"2026-12-16"},
   'credito-empresarial-belo-horizonte.html': {"t":"Crédito empresarial em Belo Horizonte | Capital de giro em BH","tCurto":"Crédito empresarial em Belo Horizonte","d":"Quanto pedir de capital de giro? Calcule a falta de caixa por semana, compare propostas e converse com o Ciatos Bank em BH.","img":"og-contabilidade.jpg","data":"2026-12-15"},
   'planejamento-tributario-bh.html': {"t":"Planejamento tributário em BH para empresas | CafeWorking","tCurto":"Planejamento tributário em BH antes de fechar um contrato","d":"Veja como comparar regimes com o contador, conferir retenções e calcular quanto um contrato novo exige do caixa até o primeiro pagamento.","img":"og-contabilidade.jpg","data":"2026-12-15"},

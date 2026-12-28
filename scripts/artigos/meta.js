@@ -10,6 +10,7 @@
  */
 
 module.exports = {
+  'auditorio-planejamento-estrategico-bh.html': {"t":"Auditório para planejamento estratégico em BH | CafeWorking","tCurto":"Auditório em U para 12 pessoas em BH vale a pena?","d":"Planeje uma manhã no Luxemburgo e veja o que incluir no orçamento da reunião anual.","img":"og-auditorio.jpg","data":"2026-12-28"},
   'sala-entrevista-emprego-bh.html': {"t":"Sala para entrevista de emprego em BH | CafeWorking","tCurto":"Quatro entrevistas de emprego em BH cabem em uma manhã?","d":"Veja como reservar uma sala no Luxemburgo para quatro entrevistas individuais, calcular os intervalos e comparar o custo de três ou quatro horas.","img":"og-salas-reuniao.jpg","data":"2026-12-23"},
   'day-pass-coworking-bh.html': {"t":"Day pass ou coworking por hora em BH? | CafeWorking","tCurto":"Entre dois compromissos em BH, vale mais a hora avulsa ou o day pass?","d":"Calcule o tempo de mesa entre reuniões em Belo Horizonte, compare hora avulsa e diária no Luxemburgo e veja quando reservar uma sala para receber clientes.","img":"og-coworking.jpg","data":"2026-12-21"},
   'mudar-endereco-cnpj-bh.html': {"t":"Como mudar o endereço do CNPJ em BH | CafeWorking","tCurto":"Vou entregar a sala. Como mudar o endereço do CNPJ em BH?","d":"Veja como consultar a viabilidade em Belo Horizonte, comparar planos de endereço fiscal e organizar as correspondências antes de devolver as chaves.","img":"og-endereco-fiscal.jpg","data":"2026-12-18"},
